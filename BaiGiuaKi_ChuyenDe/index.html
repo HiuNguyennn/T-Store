@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T - Store | Cửa hàng đồ lưu niệm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-badge">🎁</span><span>T - Store</span></a>
+      <nav class="nav-links">
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#features">Tính năng</a>
+        <a href="#about">Giới thiệu</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="toggleThemeBtn" title="Đổi chế độ sáng tối"><span id="themeIcon">🌙</span></button>
+        <button class="icon-btn" id="openWishlistBtn" title="Sản phẩm yêu thích">❤</button>
+        <button class="icon-btn" id="openCartBtn" title="Giỏ hàng">🛒<span class="cart-count" id="cartCount">0</span></button>
+        <span class="user-badge hidden" id="userBadge"></span>
+        <button class="btn btn-outline" id="loginBtn">Đăng nhập</button>
+        <button class="btn btn-primary" id="registerBtn">Đăng ký</button>
+        <button class="btn btn-soft hidden" id="accountBtn">Tài khoản</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="badge">✨ Quà lưu niệm độc đáo</div>
+        <h1>Website bán quà lưu niệm đẹp, độc đáo và dễ mua sắm</h1>
+        <p>Cửa hàng quà lưu niệm với phong cách hiện đại, dễ chọn và dễ mua.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">Xem sản phẩm</a>
+          <button class="btn btn-outline" id="heroAuthBtn">Tạo tài khoản</button>
+          <button class="btn btn-soft" id="heroCartBtn">Mở giỏ hàng</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>16+</strong><span>Sản phẩm hiện có</span></div>
+          <div class="stat"><strong>3+</strong><span>Năm bán hàng </span></div>
+          <div class="stat"><strong>999+</strong><span>Khách hàng mua lại</span></div>
+        </div>
+      </div>
+      <div class="promo-card">
+        <div class="promo-visual"><div class="circle">🧸</div></div>
+        <div>
+          <h3>T - Store</h3>
+          <p>Khám phá nhiều mẫu quà lưu niệm xinh xắn như gấu bông, móc khóa, cốc, phụ kiện trang trí và quà tặng ý nghĩa. Website hỗ trợ tìm kiếm sản phẩm, thêm vào giỏ hàng, yêu thích, quản lý tài khoản và chế độ sáng/tối tiện lợi..</p>
+          <div class="pill-list">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-head"><div><h2>Danh sách sản phẩm</h2><p>Tìm kiếm, lọc giá, lọc danh mục và sắp xếp sản phẩm.</p></div></div>
+      <div class="filters">
+        <div class="field"><label for="searchInput">Tìm kiếm sản phẩm</label><input id="searchInput" class="input" type="text" placeholder="Nhập tên sản phẩm hoặc danh mục..." /></div>
+        <div class="field"><label for="categorySelect">Danh mục</label>
+          <select id="categorySelect" class="select">
+            <option value="all">Tất cả danh mục</option><option value="Móc khóa">Móc khóa</option><option value="Thú bông">Thú bông</option><option value="Trang trí">Trang trí</option><option value="Bưu thiếp">Bưu thiếp</option><option value="Thủ công">Thủ công</option>
+          </select>
+        </div>
+        <div class="field"><label for="sortSelect">Sắp xếp</label>
+          <select id="sortSelect" class="select">
+            <option value="default">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="name-asc">Tên A-Z</option>
+          </select>
+        </div>
+        <div class="field"><label for="priceRange">Giá tối đa: <span class="range-value" id="priceValue">500.000đ</span></label><input id="priceRange" type="range" min="50000" max="500000" step="10000" value="500000" /></div>
+        <button class="btn btn-outline" id="resetFilters">Đặt lại</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="empty-state" id="emptyState"><h3>Không tìm thấy sản phẩm phù hợp</h3><p>Hãy thử đổi từ khóa hoặc tăng mức giá lọc.</p></div>
+    </section>
+
+    <section id="features">
+      <div class="section-head"><div><h2>Tính năng nổi bật</h2><p></p></div></div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="emoji">🌗</div><h4>Dark / Light Mode</h4><p>Tự lưu theme bằng localStorage và có thể tự nhận theo hệ điều hành khi chưa chọn.</p></div>
+        <div class="feature-card"><div class="emoji">🛒</div><h4>Giỏ hàng</h4><p>Thêm sản phẩm, tăng giảm số lượng, xóa và tính tổng tiền tự động.</p></div>
+        <div class="feature-card"><div class="emoji">👤</div><h4>Quản lý tài khoản</h4><p>Cho phép cập nhật họ tên, email, mật khẩu, số điện thoại và địa chỉ mặc định.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><div><h2>Mô tả website</h2><p></p></div></div>
+      <div class="about-grid">
+        <div class="about-card"><div class="emoji">🔐</div><h4>Đăng nhập / đăng ký</h4><p>Lưu tài khoản bằng LocalStorage để mô phỏng trải nghiệm mua sắm cơ bản.</p></div>
+        <div class="about-card"><div class="emoji">💳</div><h4>Thanh toán QR giả lập</h4><p>Có form thông tin nhận hàng và mô phỏng bước thanh toán bằng mã QR.</p></div>
+        <div class="about-card"><div class="emoji">❤</div><h4>Yêu thích sản phẩm</h4><p>Người dùng có thể đánh dấu sản phẩm yêu thích để xem nhanh sau này.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap"><p>© T- Store bán rẻ như cho </p><p></p></div></footer>
+
+  <div class="modal" id="authModal"><div class="modal-box">
+    <button class="close-btn" id="closeAuthModal">✕</button>
+    <div class="badge">👋 Chào mừng bạn</div><h2 id="authTitle">Đăng nhập hoặc tạo tài khoản</h2>
+    <div class="auth-tabs"><button class="auth-tab active" data-tab="login">Đăng nhập</button><button class="auth-tab" data-tab="register">Đăng ký</button></div>
+    <div id="authMessage" class="message"></div>
+    <form class="form active" id="loginForm">
+      <div class="field"><label>Email</label><input class="input" type="email" id="loginEmail" placeholder="Nhập email của bạn" required /></div>
+      <div class="field"><label>Mật khẩu</label><input class="input" type="password" id="loginPassword" placeholder="Nhập mật khẩu" required /></div>
+      <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    </form>
+    <form class="form" id="registerForm">
+      <div class="field"><label>Họ và tên</label><input class="input" type="text" id="registerName" placeholder="Nhập họ tên" required /></div>
+      <div class="field"><label>Email</label><input class="input" type="email" id="registerEmail" placeholder="Nhập email" required /></div>
+      <div class="field"><label>Mật khẩu</label><input class="input" type="password" id="registerPassword" placeholder="Tạo mật khẩu" required /></div>
+      <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+    </form>
+  </div></div>
+
+  <div class="modal" id="cartModal"><div class="modal-box modal-lg">
+    <button class="close-btn" id="closeCartModal">✕</button>
+    <div class="badge">🛒 Giỏ hàng</div><h2>Danh sách sản phẩm đã chọn</h2>
+    <div id="cartMessage" class="message"></div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="empty-state cart-empty" id="cartEmptyState"><h3>Giỏ hàng đang trống</h3><p>Hãy thêm một vài món quà lưu niệm bạn thích nhé.</p></div>
+    <div class="summary-card">
+      <div class="summary-row"><span>Tạm tính</span><strong id="subtotalAmount">0đ</strong></div>
+      <div class="summary-row"><span>Giảm giá</span><strong id="discountAmount">0đ</strong></div>
+      <div class="summary-row"><span>Phí vận chuyển</span><strong id="shippingAmount">30.000đ</strong></div>
+      <div class="summary-row total"><span>Tổng cộng</span><strong id="totalAmount">0đ</strong></div>
+    </div>
+    <div class="field margin-top"><label for="couponInput">Mã giảm giá</label><div class="coupon-row"><input id="couponInput" class="input" type="text" placeholder="Nhập mã SAVE10" /><button class="btn btn-outline" id="applyCouponBtn">Áp dụng</button></div></div>
+    <div class="action-row"><button class="btn btn-outline" id="clearCartBtn">Xóa toàn bộ</button><button class="btn btn-primary" id="checkoutBtn">Thanh toán ngay</button></div>
+  </div></div>
+
+  <div class="modal" id="checkoutModal"><div class="modal-box modal-xl">
+    <button class="close-btn" id="closeCheckoutModal">✕</button>
+    <div class="badge">💳 Thanh toán đơn hàng</div><h2>Hoàn tất thanh toán bằng mã QR</h2>
+    <div id="checkoutMessage" class="message"></div>
+    <div class="checkout-grid">
+      <div class="panel">
+        <h3>Thông tin người nhận</h3>
+        <div class="field"><label for="customerName">Họ và tên</label><input id="customerName" class="input" type="text" placeholder="Nguyễn Văn A" /></div>
+        <div class="field"><label for="customerPhone">Số điện thoại</label><input id="customerPhone" class="input" type="text" placeholder="09xxxxxxxx" /></div>
+        <div class="field"><label for="customerAddress">Địa chỉ nhận hàng</label><textarea id="customerAddress" class="textarea" placeholder="Nhập địa chỉ đầy đủ"></textarea></div>
+        <div class="field"><label>Phương thức thanh toán</label><div class="payment-methods"><button class="payment-option active" data-method="qr">📱 Quét mã QR</button><button class="payment-option" data-method="cod">💵 Thanh toán khi nhận hàng</button></div></div>
+        <div class="qr-box" id="qrSection"><p class="qr-title">Quét mã QR để thanh toán</p><div class="qr-code"></div><p class="qr-note">Ngân hàng demo: <strong>Souvenir Bank</strong><br />Số tiền: <strong id="qrTotalAmount">0đ</strong></p></div>
+      </div>
+      <div class="panel">
+        <h3>Tóm tắt đơn hàng</h3><div id="checkoutOrderList"></div>
+        <div class="summary-card">
+          <div class="summary-row"><span>Tạm tính</span><strong id="checkoutSubtotal">0đ</strong></div>
+          <div class="summary-row"><span>Giảm giá</span><strong id="checkoutDiscount">0đ</strong></div>
+          <div class="summary-row"><span>Phí ship</span><strong id="checkoutShipping">30.000đ</strong></div>
+          <div class="summary-row total"><span>Thanh toán</span><strong id="checkoutTotal">0đ</strong></div>
+        </div>
+        <button class="btn btn-primary full-width margin-top" id="confirmOrderBtn">Xác nhận đặt hàng</button>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="modal" id="accountModal"><div class="modal-box">
+    <button class="close-btn" id="closeAccountModal">✕</button>
+    <div class="badge">👤 Quản lý tài khoản</div><h2>Thông tin người dùng</h2>
+    <div id="accountMessage" class="message"></div>
+    <form class="form active" id="accountForm">
+      <div class="field"><label for="accountName">Họ và tên</label><input class="input" type="text" id="accountName" placeholder="Nhập họ tên" /></div>
+      <div class="field"><label for="accountEmail">Email</label><input class="input" type="email" id="accountEmail" placeholder="Email đăng nhập" /></div>
+      <div class="field"><label for="accountPassword">Mật khẩu mới</label><input class="input" type="password" id="accountPassword" placeholder="Để trống nếu không đổi" /></div>
+      <div class="field"><label for="accountAddress">Địa chỉ mặc định</label><textarea class="textarea" id="accountAddress" placeholder="Nhập địa chỉ nhận hàng mặc định"></textarea></div>
+      <div class="field"><label for="accountPhone">Số điện thoại</label><input class="input" type="text" id="accountPhone" placeholder="Nhập số điện thoại" /></div>
+      <div class="action-row"><button type="submit" class="btn btn-primary">Lưu thay đổi</button><button type="button" class="btn btn-outline" id="logoutAccountBtn">Đăng xuất</button></div>
+    </form>
+  </div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
